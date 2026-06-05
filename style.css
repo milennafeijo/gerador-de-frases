@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1A1A1A;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.quote-container {
+    border-radius: 15px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+    padding: 50px;
+    max-width: 700px;
+    width: 100%;
+    animation: slideIn 0.5s ease-in;
+    
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quote-text {
+    font-size: 18px;
+    color: rgb(216, 215, 215);
+    margin-bottom: 30px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.quote-text i {
+    color: #667eea;
+    margin-right: 15px;
+    font-size: 32px;
+}
+
+.quote-author {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+#author {
+    font-size: 18px;
+    color: rgb(216, 215, 215);
+    font-style: italic;
+    font-weight: 600;
+}
+
+.button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;    
+    color: rgb(216, 215, 215);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 2px solid rgb(216, 215, 215);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.btn:hover {
+    background-color: rgb(216, 215, 215);
+    color: #1A1A1A;
+}
+
+
+
+.btn:active {
+    transform: translateY(0);
+}
+
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .quote-container {
+        padding: 30px 20px;
+    }
+
+    .quote-text {
+        font-size: 20px;
+    }
+
+    .quote-text i {
+        font-size: 24px;
+    }
+
+    .quote-author {
+        font-size: 14px;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
