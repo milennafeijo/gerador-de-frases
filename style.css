@@ -62,23 +62,8 @@ span {
     font-size: 32px;
 }
 
-.quote-author {
-    text-align: right;
-    margin-bottom: 30px;
-}
 
 
-#author-remove {
-    display: none;
-}
-
-
-#author {
-    font-size: 18px;
-    color: rgb(216, 215, 215);
-    font-style: italic;
-    font-weight: 600;
-}
 
 .button-container {
     display: flex;
