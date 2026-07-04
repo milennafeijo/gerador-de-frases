@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
+:root {
+    --bg-color: #1A1A1A;
+    --text-color: rgb(216, 215, 215);
+    --accent-color: #667eea;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,12 +18,9 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #1A1A1A;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     font-family: 'JetBrains Mono', monospace;
-}
-
-span {
-    color: rgb(216, 215, 215);
 }
 
 .container {
@@ -29,12 +33,11 @@ span {
 
 .quote-container {
     border-radius: 15px;
-    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 50px var(--shadow-color);
     padding: 50px;
     max-width: 700px;
     width: 100%;
     animation: slideIn 0.5s ease-in;
-    
 }
 
 @keyframes slideIn {
@@ -50,20 +53,21 @@ span {
 
 .quote-text {
     font-size: 18px;
-    color: rgb(216, 215, 215);
+    color: var(--text-color);
     margin-bottom: 30px;
     line-height: 1.6;
     text-align: center;
 }
 
 .quote-text i {
-    color: #667eea;
+    color: var(--accent-color);
     margin-right: 15px;
     font-size: 32px;
 }
 
-
-
+#quote {
+    color: var(--text-color);
+}
 
 .button-container {
     display: flex;
@@ -74,34 +78,34 @@ span {
 
 .btn {
     padding: 12px 30px;
-    border: none;
+    border: 2px solid var(--text-color);
     border-radius: 50px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;    
-    color: rgb(216, 215, 215);
+    transition: all 0.3s ease;
+    color: var(--text-color);
     display: flex;
     align-items: center;
     gap: 8px;
     background: transparent;
-    border: 2px solid rgb(216, 215, 215);
     font-family: 'JetBrains Mono', monospace;
 }
 
 .btn:hover {
-    background-color: rgb(216, 215, 215);
-    color: #1A1A1A;
+    background-color: var(--text-color);
+    color: var(--bg-color);
 }
 
-
+.btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
 
 .btn:active {
     transform: translateY(0);
 }
 
-
-/* Responsividade */
 @media (max-width: 600px) {
     .quote-container {
         padding: 30px 20px;
@@ -113,10 +117,6 @@ span {
 
     .quote-text i {
         font-size: 24px;
-    }
-
-    .quote-author {
-        font-size: 14px;
     }
 
     .button-container {

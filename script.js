@@ -1,61 +1,43 @@
 // Gerador de Frases - JavaScript
 // Code by: Milenna Feijó
 
-// Variável para armazenar o botão de nova citação
-
 const newQuoteBtn = document.getElementById('new-quote-btn');
-
-// base URL da API de citações
-
+const quoteElement = document.getElementById('quote');
 const baseUrl = 'https://api.adviceslip.com/advice';
 
-// Função para buscar uma nova citação da API
-
- async function fetchQuote() {
+async function fetchQuote() {
     const response = await fetch(baseUrl);
 
     if (!response.ok) {
         throw new Error('Failed to fetch quote');
     }
-    const data = await response.json();
-    return data;
+
+    return response.json();
 }
 
-// Função para carregar e renderizar a citação
+const setLoadingState = (isLoading) => {
+    newQuoteBtn.disabled = isLoading;
+    newQuoteBtn.textContent = isLoading ? 'Loading...' : 'New Quote';
+};
+
+const renderQuote = (message) => {
+    quoteElement.textContent = message;
+};
 
 const carregarFrase = async () => {
-
-    renderQuote('Loading quote...', false);
+    renderQuote('Loading quote...');
+    setLoadingState(true);
 
     try {
         const data = await fetchQuote();
-
-        renderQuote(`"${data.slip.advice}"`, true);
-
+        renderQuote(`"${data.slip.advice}"`);
     } catch (error) {
-        renderQuote('Failed to fetch quote. Please try again.', false);
+        renderQuote('Failed to fetch quote. Please try again.');
+    } finally {
+        setLoadingState(false);
     }
 };
 
-// Função para renderizar a citação no DOM
-
-const renderQuote = (quote) => {
-    const quoteText = document.getElementById('quote');
-   
-    quoteText.textContent = quote;
-   
-};
-
-// Chamar a função para carregar a citação inicial
-
 carregarFrase();
-
-// Adicionar evento de clique ao botão para carregar uma nova citação
-
-newQuoteBtn.addEventListener('click', () => {
-    carregarFrase();
-});
-
-
-
+newQuoteBtn.addEventListener('click', carregarFrase);
 
