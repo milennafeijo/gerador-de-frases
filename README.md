@@ -2,6 +2,8 @@
 
 Um projeto simples em HTML, CSS e JavaScript que consome uma API pública de frases e exibe uma nova dica a cada clique no botão.
 
+Acesse o projeto: <a href="https://milennafeijo.github.io/gerador-de-frases/">aqui</a>
+
 ## Funcionalidades
 
 - Exibe uma frase aleatória ao carregar a página
